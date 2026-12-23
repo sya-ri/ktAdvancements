@@ -103,7 +103,7 @@ jobs:
           printf '%s' "${SIGNING_KEY//\\n/$'\n'}" | gpg --batch --quiet --import
 
       - name: Install Java 17, 21, and 25
-        uses: actions/setup-java@dd06d9cba3e5552c54d9f8ea23572deb30010f7c # v6
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: |
@@ -112,7 +112,7 @@ jobs:
             25
 
       - name: Set up Gradle without using unprivileged workflow caches
-        uses: gradle/actions/setup-gradle@4733eaac7c1b0da527e4206b7671e0061de1ce37 # v6
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with:
           cache-disabled: true
 
