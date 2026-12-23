@@ -75,7 +75,7 @@ jobs:
           python3 -B scripts/release/release.py check
 
       - name: Install Java 17, 21, and 25
-        uses: actions/setup-java@dd06d9cba3e5552c54d9f8ea23572deb30010f7c # v6
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           # setup-java makes the last version the default JAVA_HOME.
@@ -86,7 +86,7 @@ jobs:
 
       - name: Restore Gradle build dependencies
         id: gradle-cache
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           key: ${{ runner.os }}-${{ runner.arch }}-gradle-tools-v1-${{ hashFiles('**/*.gradle.kts', 'gradle.properties', 'gradle/**', 'buildSrc/src/**', '.github/workflows/game-test.yml') }}
           restore-keys: ${{ runner.os }}-${{ runner.arch }}-gradle-tools-v1-
@@ -105,7 +105,7 @@ jobs:
             !~/.gradle/caches/modules-2/files-2.1/com.mojang
 
       - name: Set up Gradle and validate the wrapper
-        uses: gradle/actions/setup-gradle@4733eaac7c1b0da527e4206b7671e0061de1ce37 # v6
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with:
           # The enhanced provider also extracts implicit cache entries outside its includes.
           # Use the explicit actions/cache allowlist above instead.
@@ -180,7 +180,7 @@ jobs:
           python3 -B scripts/release/release.py verify-signatures "--sha=$GITHUB_SHA"
 
       - name: Share only the project's two game-test plugin variants
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: game-test-plugins
           path: |
@@ -193,7 +193,7 @@ jobs:
       - name: Save Gradle build dependencies for subsequent jobs and runs
         # One writer, including on cold PR runs. GitHub isolates PR caches by merge ref.
         if: steps.gradle-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           key: ${{ steps.gradle-cache.outputs.cache-primary-key }}
           path: |
@@ -230,7 +230,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Java 17, 21, and 25
-        uses: actions/setup-java@dd06d9cba3e5552c54d9f8ea23572deb30010f7c # v6
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: |
@@ -240,7 +240,7 @@ jobs:
 
       - name: Restore Gradle build dependencies from the compile job
         # Restore only: avoid 31 redundant uploads and cache eviction.
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           key: ${{ needs.compile.outputs.gradle-cache-key }}
           restore-keys: ${{ runner.os }}-${{ runner.arch }}-gradle-tools-v1-
@@ -258,12 +258,12 @@ jobs:
             !~/.gradle/caches/modules-2/files-2.1/com.mojang
 
       - name: Set up Gradle and validate the wrapper
-        uses: gradle/actions/setup-gradle@4733eaac7c1b0da527e4206b7671e0061de1ce37 # v6
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with:
           cache-disabled: true
 
       - name: Download both compiled game-test plugin variants
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: game-test-plugins
           path: game-test/build/libs
@@ -289,7 +289,7 @@ jobs:
 
       - name: Upload screenshots and diagnostic results
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: minecraft-${{ matrix.release }}-game-tests
           # Do not upload server/client JARs, BuildTools output, assets, worlds, or account data.
@@ -309,7 +309,7 @@ jobs:
 
       - name: Preserve failed client captures and crash reports
         if: failure()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: minecraft-${{ matrix.release }}-failure-diagnostics
           # Raw F2 captures can explain a rejected image, but are not validated screenshots.
