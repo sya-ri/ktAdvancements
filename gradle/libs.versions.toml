@@ -1,8 +1,6 @@
 [versions]
 kotlin = "2.5.0"
 paperweight = "2.0.0-beta.24"
-# The 1.17.1 dev bundle needs its Java 17 decompiler. Newer mapping workers require Java 21.
-legacy-paperweight = "2.0.0-beta.22"
 minecraft-server = "4.0.2"
 shadow = "9.6.1"
 spigot = "26.4.1-R0.1-SNAPSHOT"
@@ -17,7 +15,6 @@ kotlinx-serialization = "1.13.0"
 [plugins]
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 paperweight-userdev = { id = "io.papermc.paperweight.userdev", version.ref = "paperweight" }
-legacy-paperweight-userdev = { id = "io.papermc.paperweight.userdev", version.ref = "legacy-paperweight" }
 minecraft-server = { id = "dev.s7a.gradle.minecraft.server", version.ref = "minecraft-server" }
 shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
 
