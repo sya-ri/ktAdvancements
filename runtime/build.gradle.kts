@@ -1,5 +1,3 @@
-import io.papermc.paperweight.userdev.PaperweightUserDependenciesExtension
-import io.papermc.paperweight.userdev.PaperweightUserExtension
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.gradle.jvm.toolchain.JavaLanguageVersion
 
@@ -23,11 +21,9 @@ data class MinecraftVersion(
 plugins {
     `maven-publish`
     signing
-    alias(libs.plugins.paperweight.userdev) apply false
 }
 
 subprojects {
-    apply(plugin = "io.papermc.paperweight.userdev")
     apply(plugin = "maven-publish")
     apply(plugin = "signing")
 
@@ -50,14 +46,6 @@ subprojects {
             else -> "${name.replace('_', '.')}-R0.1-SNAPSHOT"
         }
 
-    // Keep mapping tools on the build JDK, independent of the server bytecode target.
-    val mappingLauncher = javaToolchains.launcherFor {
-        languageVersion.set(JavaLanguageVersion.of(25))
-    }
-    extensions.configure<PaperweightUserExtension> {
-        javaLauncher.set(mappingLauncher)
-    }
-
     java {
         toolchain.languageVersion.set(JavaLanguageVersion.of(javaVersionNumber))
         sourceCompatibility = javaVersion
@@ -78,18 +66,20 @@ subprojects {
 
     dependencies {
         implementation(project(":api"))
-
-        extensions.getByType<PaperweightUserDependenciesExtension>().paperDevBundle(paperVersion)
     }
 
-    val sourceJar by tasks.registering(Jar::class) {
+    pluginManager.withPlugin("io.papermc.paperweight.userdev") {
+        dependencies.add("paperweightDevelopmentBundle", "io.papermc.paper:dev-bundle:$paperVersion")
+    }
+
+    val sourceJar = tasks.register<Jar>("sourceJar") {
         archiveClassifier.set("sources")
         from(sourceSets["main"].allSource)
     }
 
     if (!usesUnobfuscatedJar) {
         tasks.assemble {
-            dependsOn(tasks.named("reobfJar"))
+            dependsOn("reobfJar")
         }
     }
 
@@ -105,7 +95,7 @@ subprojects {
                     ),
                 ) {
                     // spigot-mapped
-                    builtBy(tasks.named("reobfJar"))
+                    builtBy("reobfJar")
                 }
                 artifact(tasks.jar) {
                     classifier = "mojang-mapped"

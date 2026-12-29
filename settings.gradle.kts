@@ -8,6 +8,9 @@ include(":api")
 file("./runtime").list().forEach {
     if (it.matches("v\\d+_\\d+(_\\d+)?".toRegex())) {
         include(":runtime:$it")
+        if (it != "v1_17_1") {
+            project(":runtime:$it").buildFileName = "../server.gradle.kts"
+        }
     }
 }
 include(":runtime")
