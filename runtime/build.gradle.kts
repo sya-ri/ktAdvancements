@@ -104,7 +104,8 @@ subprojects {
                         "libs/${project.name}-${project.version}-reobf.jar",
                     ),
                 ) {
-                    // spigot-mapped
+                    // Gradle infers "reobf" from the filename, but Spigot uses the main artifact.
+                    classifier = null
                     builtBy(tasks.named("reobfJar"))
                 }
                 artifact(tasks.jar) {
