@@ -50,9 +50,9 @@ subprojects {
             else -> "${name.replace('_', '.')}-R0.1-SNAPSHOT"
         }
 
-    // Paperweight needs Java 21+ to prepare mappings, including for Java 17 servers.
+    // Keep mapping tools on the build JDK, independent of the server bytecode target.
     val mappingLauncher = javaToolchains.launcherFor {
-        languageVersion.set(JavaLanguageVersion.of(maxOf(21, javaVersionNumber)))
+        languageVersion.set(JavaLanguageVersion.of(25))
     }
     extensions.configure<PaperweightUserExtension> {
         javaLauncher.set(mappingLauncher)

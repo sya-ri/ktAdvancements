@@ -114,7 +114,7 @@ jobs:
       - name: Test build logic and compile both game-test plugin variants once
         run: |
           ./gradlew :buildSrc:test :game-test:shadowJar :game-test:mojangShadowJar \
-            --console=plain --daemon --parallel --max-workers=2 \
+            --console=plain --daemon --parallel --max-workers=2 --stacktrace \
             -Dorg.gradle.java.installations.fromEnv=JAVA_HOME_17_X64,JAVA_HOME_21_X64,JAVA_HOME_25_X64
 
       - name: Check both complete plugin variants and exclude Minecraft software
