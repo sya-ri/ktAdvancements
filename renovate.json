@@ -1,0 +1,18 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "labels": [
+    "dependencies"
+  ],
+  "packageRules": [
+    {
+      "description": "Keep the Spigot API aligned with the supported Minecraft runtimes.",
+      "matchPackageNames": [
+        "org.spigotmc:spigot-api"
+      ],
+      "enabled": false
+    }
+  ]
+}

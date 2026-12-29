@@ -52,7 +52,7 @@ jobs:
       mode: ${{ steps.release.outputs.mode }}
     steps:
       - name: Check out the trusted workflow controller
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
@@ -78,7 +78,7 @@ jobs:
       RELEASE_MODE: ${{ needs.preflight.outputs.mode }}
     steps:
       - name: Check out only the tested release commit
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ needs.preflight.outputs.sha }}
           fetch-depth: 0
@@ -103,7 +103,7 @@ jobs:
           printf '%s' "${SIGNING_KEY//\\n/$'\n'}" | gpg --batch --quiet --import
 
       - name: Install Java 17, 21, and 25
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        uses: actions/setup-java@v6.3.0
         with:
           distribution: temurin
           java-version: |
@@ -112,7 +112,7 @@ jobs:
             25
 
       - name: Set up Gradle without using unprivileged workflow caches
-        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        uses: gradle/actions/setup-gradle@v6.5.0
         with:
           cache-disabled: true
 
