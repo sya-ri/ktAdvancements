@@ -277,7 +277,7 @@ jobs:
             libxrandr2 libxinerama1 libxcursor1 libxi6
 
       - name: Run packet tests and compare all four screenshots with committed baselines
-        # screenshotTest depends on gameTest. The task downloads pinned PortableMC 5.0.4
+        # screenshotTest depends on gameTest. The task downloads pinned PortableMC
         # and each exact vanilla client; Spigot-only releases are built locally by BuildTools.
         run: |
           xvfb-run -a -s '-screen 0 1280x720x24' \
