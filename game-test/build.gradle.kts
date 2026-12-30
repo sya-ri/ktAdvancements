@@ -153,7 +153,7 @@ val testMojangPluginJar =
 
 data class PortableMcPlatform(val archive: String, val checksum: String, val executable: String)
 
-val portableMcVersion = "5.0.4"
+val portableMcVersion = "5.0.6"
 val portableMcPlatform = providers.provider {
     val os = System.getProperty("os.name").lowercase()
     val arch = System.getProperty("os.arch").lowercase()
@@ -161,13 +161,13 @@ val portableMcPlatform = providers.provider {
         os.contains("windows") && arch in setOf("amd64", "x86_64") ->
             PortableMcPlatform(
                 "windows-x86_64-msvc.zip",
-                "4482bb5325f9e09573ebe578ff5e9984e5205c45962cbc08d2524e1b51ab6315",
+                "e693a0d05bbf87411ae5c0967e04c2f461ec2005cbbdf6536e4195ff3fafac89",
                 "portablemc.exe",
             )
         os.contains("linux") && arch in setOf("amd64", "x86_64") ->
             PortableMcPlatform(
                 "linux-x86_64-gnu.tar.gz",
-                "b14d2dff5191dabf90414562820ffdddfb5ee1acf692729782b4691d55b7b4f8",
+                "9b55d0d75b4e5a30d697109869a301009c5927883d34746ce212605e8a61ecad",
                 "portablemc",
             )
         else -> error("Screenshot tests support Linux x86_64 and Windows x86_64; got $os/$arch")

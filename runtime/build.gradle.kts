@@ -1,4 +1,5 @@
 import io.papermc.paperweight.userdev.PaperweightUserDependenciesExtension
+import io.papermc.paperweight.userdev.PaperweightUserExtension
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.gradle.jvm.toolchain.JavaLanguageVersion
 
@@ -49,6 +50,14 @@ subprojects {
             else -> "${name.replace('_', '.')}-R0.1-SNAPSHOT"
         }
 
+    // Paperweight needs Java 21+ to prepare mappings, including for Java 17 servers.
+    val mappingLauncher = javaToolchains.launcherFor {
+        languageVersion.set(JavaLanguageVersion.of(maxOf(21, javaVersionNumber)))
+    }
+    extensions.configure<PaperweightUserExtension> {
+        javaLauncher.set(mappingLauncher)
+    }
+
     java {
         toolchain.languageVersion.set(JavaLanguageVersion.of(javaVersionNumber))
         sourceCompatibility = javaVersion
@@ -95,7 +104,8 @@ subprojects {
                         "libs/${project.name}-${project.version}-reobf.jar",
                     ),
                 ) {
-                    // spigot-mapped
+                    // Gradle infers "reobf" from the filename, but Spigot uses the main artifact.
+                    classifier = null
                     builtBy(tasks.named("reobfJar"))
                 }
                 artifact(tasks.jar) {
